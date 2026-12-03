@@ -70,10 +70,12 @@ jobs:
       - uses: ./debug
         if: ${{ inputs.debug }}
       - name: Run nixpkgs-review pr ${{ inputs.pr }}
+        id: review
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ inputs.pr }}
         run: |
+          echo "system=$(nix eval --impure --raw --expr builtins.currentSystem)" >>"$GITHUB_OUTPUT"
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
           cd nixpkgs
@@ -82,7 +84,7 @@ jobs:
           test -e ~/.cache/nixpkgs-review/*/report.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: report-${{ env.CURRENT_SYSTEM }}
+          name: report-${{ steps.review.outputs.system }}
           path: |
             ~/.cache/nixpkgs-review/
             !~/.cache/nixpkgs-review/*/results/
