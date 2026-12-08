@@ -18,7 +18,3 @@ if [ -n "$NIXPKGS_URL" ]; then
   nix registry add nixpkgs "$NIXPKGS_URL"
   echo "NIX_PATH=nixpkgs=flake:nixpkgs" >>"$GITHUB_ENV"
 fi
-
-echo "Setup ~/.nix-defexpr for nix-env"
-mkdir -p ~/.nix-defexpr
-echo 'import <nixpkgs>' >~/.nix-defexpr/default.nix
